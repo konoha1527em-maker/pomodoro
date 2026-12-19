@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ポモドーロ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=JetBrains+Mono:wght@300&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <main class="app">
+    <div class="modes" role="group" aria-label="モード">
+      <button data-m="focus">集中</button>
+      <button data-m="short">小休憩</button>
+      <button data-m="long">長休憩</button>
+    </div>
+
+    <div class="dial">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle id="track" cx="100" cy="100" r="88"/>
+        <circle id="bar" cx="100" cy="100" r="88"/>
+      </svg>
+      <div class="readout">
+        <div id="time">25:00</div>
+        <div id="label">集中しよう</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ghost" id="reset" aria-label="リセット">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="main">スタート</button>
+      <button class="ghost" id="skip" aria-label="スキップ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 7-10 7z"/><path d="M19 5v14"/></svg>
+      </button>
+    </div>
+
+    <div class="dots" id="dots" aria-label="サイクルの進み具合"></div>
+    <div class="stats" id="stats"></div>
+
+    <details>
+      <summary>設定</summary>
+      <div class="grid">
+        <label>集中（分）<input type="number" id="s-focus" min="1" max="120"></label>
+        <label>小休憩（分）<input type="number" id="s-short" min="1" max="60"></label>
+        <label>長休憩（分）<input type="number" id="s-long" min="1" max="60"></label>
+        <label>長休憩までの回数<input type="number" id="s-every" min="2" max="8"></label>
+        <label class="chk"><input type="checkbox" id="s-auto">次を自動スタート</label>
+        <label class="chk"><input type="checkbox" id="s-sound">終了時に音を鳴らす</label>
+      </div>
+    </details>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
